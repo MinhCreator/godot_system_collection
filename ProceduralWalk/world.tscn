@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bj16y1bhb12fs"]
+
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="2"]
+albedo_color = Color(0, 1, 0.882353, 1)
+
+[sub_resource type="StandardMaterial3D" id="3"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="4"]
+albedo_color = Color(0, 0.462745, 1, 1)
+
+[node name="World" type="Node3D" unique_id=1227739287]
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1731133209]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=428509085]
+size = Vector3(50, 1, 100)
+material = SubResource("1")
+
+[node name="CSGBox4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1614835469]
+transform = Transform3D(-1, -8.38214e-09, -8.702e-08, 0, 0.995393, -0.0958805, 8.74228e-08, -0.0958805, -0.995393, 0, 0.742838, 29.9339)
+size = Vector3(11.456, 1, 17.1993)
+material = SubResource("2")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=16164665]
+transform = Transform3D(-0.5, -0.866025, 3.78552e-08, 0, -4.37114e-08, -1, 0.866025, -0.5, 2.18557e-08, 6, 0.441196, -9.90031)
+height = 23.4054
+sides = 16
+material = SubResource("3")
+
+[node name="CSGBox2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1667366879]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.314182, -35.4955)
+size = Vector3(19.5341, 1, 6)
+material = SubResource("4")
+
+[node name="CSGBox3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=115550040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.658675, -37.4848)
+size = Vector3(20, 1, 6)
+material = SubResource("4")
+
+[node name="CSGBox5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1102710456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.00912, -39.2555)
+size = Vector3(20.5571, 1, 6)
+material = SubResource("4")
+
+[node name="CSGBox6" type="CSGBox3D" parent="CSGCombiner3D" unique_id=967730670]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.889636, -41.1619)
+size = Vector3(20.9735, 2.87442, 6)
+material = SubResource("4")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1832801248]
+transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 29.963, 20.338)
+shadow_enabled = true
+
+[node name="Player" parent="." unique_id=1019783876 instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16.6617, 0)
+spawn_point = NodePath("../Spawn")
+
+[node name="Spawn" type="Marker3D" parent="." unique_id=867341260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16, 0)

@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://dejgapvygyt8p"]
+
+[ext_resource type="Script" path="res://Scripts/FABRIKChain.gd" id="1_h8ujp"]
+
+[node name="FABRIKChain" type="Node3D"]
+script = ExtResource("1_h8ujp")
+
+[node name="LineRenderer" type="MeshInstance3D" parent="."]
+
+[node name="PrintTimer" type="Timer" parent="."]
+wait_time = 0.1
+autostart = true
+
+[connection signal="timeout" from="PrintTimer" to="." method="_on_print_timer_timeout"]

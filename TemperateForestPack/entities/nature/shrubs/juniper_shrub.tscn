@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cj3lsfjogqx21"]
+
+[ext_resource type="PackedScene" uid="uid://873d6dm85f5t" path="res://entities/nature/shrubs/models/Juniper.glb" id="1"]
+[ext_resource type="Shader" uid="uid://cikr2x72ri8y3" path="res://common/shaders/bush_leaves.gdshader" id="2"]
+[ext_resource type="Texture2D" uid="uid://de7trmkgf3p5c" path="res://entities/nature/shrubs/textures/juniper_leaves.png" id="3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_710bk"]
+render_priority = 0
+next_pass = null
+shader = ExtResource("2")
+shader_parameter/base_color = Color(0.28002954, 0.51005447, 0.24007481, 1)
+shader_parameter/alpha_mask = ExtResource("3")
+shader_parameter/alpha_threshold = 0.5
+shader_parameter/ambient_occlusion = 1.0
+
+[node name="JuniperShrub" type="Node3D" unique_id=225002375]
+
+[node name="Juniper" parent="." unique_id=793724451 instance=ExtResource("1")]
+
+[node name="Leaves" parent="Juniper" index="0" unique_id=253838875]
+material_override = SubResource("ShaderMaterial_710bk")
+cast_shadow = 0
+
+[editable path="Juniper"]

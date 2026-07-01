@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dem2slf4mkyfs"]
+
+[ext_resource type="Texture2D" uid="uid://crkrhrrwer1iv" path="res://PolyBlocks/EffectBlocks/source_files/textures/decals/decal_bullethole_2.png" id="1"]
+
+[node name="Decal_BulletHole_2" type="Decal" unique_id=1090459330]
+size = Vector3(0.05, 1, 0.05)
+texture_albedo = ExtResource("1")

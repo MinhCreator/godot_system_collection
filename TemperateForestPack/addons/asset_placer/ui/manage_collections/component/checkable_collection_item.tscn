@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://br5p4t6lmerlb"]
+
+[ext_resource type="Script" uid="uid://b4c5hlcpl1sor" path="res://addons/asset_placer/ui/manage_collections/component/checkable_collection_item.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://be61c5ff55gfo" path="res://addons/asset_placer/icon.png" id="2"]
+[ext_resource type="Script" uid="uid://dmicn3kmr620j" path="res://addons/asset_placer/utils/system_icon.gd" id="3"]
+
+[sub_resource type="Texture2D" id="Texture2D_injr6"]
+script = ExtResource("3")
+icon_name = &"MoveUp"
+metadata/_custom_type_script = "uid://dmicn3kmr620j"
+
+[sub_resource type="Texture2D" id="Texture2D_0clrp"]
+script = ExtResource("3")
+icon_name = &"MoveDown"
+metadata/_custom_type_script = "uid://dmicn3kmr620j"
+
+[sub_resource type="Texture2D" id="Texture2D_j2h3m"]
+script = ExtResource("3")
+icon_name = &"ArrowUp"
+metadata/_custom_type_script = "uid://dmicn3kmr620j"
+
+[node name="PanelContainer" type="PanelContainer" unique_id=1738729085]
+custom_minimum_size = Vector2(0, 42.19)
+anchor_right = 1.0
+offset_bottom = 32.0
+grow_horizontal = 2
+script = ExtResource("1")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=980293374]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CollectionIcon" type="TextureRect" parent="HBoxContainer" unique_id=727006443]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=83558690]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Label"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonsContainer" type="HBoxContainer" parent="HBoxContainer" unique_id=2057277737]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="MoveUpButton" type="Button" parent="HBoxContainer/ButtonsContainer" unique_id=1828796241]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+icon = SubResource("Texture2D_injr6")
+
+[node name="MoveDownButton" type="Button" parent="HBoxContainer/ButtonsContainer" unique_id=1521068865]
+unique_name_in_owner = true
+layout_mode = 2
+icon = SubResource("Texture2D_0clrp")
+
+[node name="Button" type="Button" parent="HBoxContainer/ButtonsContainer" unique_id=833523373]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Add"
+icon = SubResource("Texture2D_j2h3m")

@@ -1,0 +1,11 @@
+[gd_resource type="AnimationNodeBlendTree" format=3 uid="uid://brlvlbk0qpe8p"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ba83q"]
+animation = &"Walk"
+
+[resource]
+graph_offset = Vector2(-489.88696, -70.38103)
+nodes/output/position = Vector2(304, 80)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_ba83q")
+nodes/Animation/position = Vector2(-400, 96)
+node_connections = [&"output", 0, &"Animation"]

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://br1g2ln0p12cw"]
+
+[ext_resource type="PackedScene" uid="uid://dl508ttgloh0r" path="res://entities/nature/shrubs/models/Hazel.glb" id="1"]
+[ext_resource type="Shader" uid="uid://cikr2x72ri8y3" path="res://common/shaders/bush_leaves.gdshader" id="2"]
+[ext_resource type="Texture2D" uid="uid://dkvic7ep7gvyh" path="res://entities/nature/shrubs/textures/hazel_leaves.png" id="3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jlb6q"]
+render_priority = 0
+next_pass = null
+shader = ExtResource("2")
+shader_parameter/base_color = Color(0.2667346, 0.46746767, 0.2592475, 1)
+shader_parameter/alpha_mask = ExtResource("3")
+shader_parameter/alpha_threshold = 0.5
+shader_parameter/ambient_occlusion = 1.0
+
+[node name="HazelShrub" type="Node3D" unique_id=1850620410]
+
+[node name="Hazel" parent="." unique_id=824283857 instance=ExtResource("1")]
+
+[node name="Leaves" parent="Hazel" index="0" unique_id=496329268]
+material_override = SubResource("ShaderMaterial_jlb6q")
+cast_shadow = 0
+
+[editable path="Hazel"]

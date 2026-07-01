@@ -1,0 +1,40 @@
+GDRE Tools v2.4.0
+Windows 10.0.26100, NVIDIA GeForce RTX 4060 Laptop GPU, vulkan
+Opening file: C:/Users/Administrator/Documents/daily tool/GDRE_tools-v2.4.0-windows/EffectBlocks_demo (preview) v4/EffectBlocks demo v4_windows.exe
+Loaded 239 imported files
+Detected Engine Version: 4.6.0
+Detected Bytecode Revision: 4.5.0-stable (ebc36a7)
+Verified 762 files, no errors detected!
+Extracted 762 files, no errors detected!
+
+Exporting scenes...
+*** Exporting 5 scenes took 0.72s
+
+Saved project config.
+
+
+********************************EXPORT REPORT********************************
+
+Totals:                                 
+Decompiled scripts:                     23
+Failed scripts:                         0
+Imported resources for export session:  239
+Successfully converted:                 239
+Lossy:                                  41
+Rewrote metadata:                       96
+Non-importable conversions:             0
+Not converted:                          0
+Failed conversions:                     0
+-------------
+
+
+
+------------------------------------------------------------------------------------
+
+Use Godot editor version 4.6.0 to edit the project.
+Note: the project may be using a custom version of Godot. Detection for this has not been implemented yet.
+If you find that you have many non-import errors upon opening the project 
+(i.e. scripts or shaders have many errors), use the original game's binary as the export template.
+
+*******************************************************************************
+

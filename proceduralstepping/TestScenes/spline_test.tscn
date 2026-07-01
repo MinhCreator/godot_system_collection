@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://cvkkr6yq6xywt"]
+
+[ext_resource type="PackedScene" uid="uid://c3xx1lf5jnxmw" path="res://base_camera.tscn" id="1_upbgc"]
+[ext_resource type="PackedScene" uid="uid://eoqtlukub11f" path="res://humanoid_rig.tscn" id="2_nimw6"]
+
+[sub_resource type="Curve3D" id="Curve3D_ne67l"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 1, 0, 0, 5, 0.8, 5, 1.00024, 0.00237197, 0.99165, -1, 0, -0.992, 5, 0.8, -5, 0.842, 0, -0.578, -0.842, 0, 0.578, -5, 0.8, -5, -0.911, 0, -0.693, 0.911, 0, 0.693, -5, 0.8, 5, 0, 0, 0, 0, 0, 0, 5, 0.8, 5),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_o4k8j"]
+
+[node name="SplineTest" type="Node3D"]
+
+[node name="BaseCamera" parent="." instance=ExtResource("1_upbgc")]
+
+[node name="Path3D" type="Path3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+curve = SubResource("Curve3D_ne67l")
+
+[node name="HumanoidRig" parent="Path3D" instance=ExtResource("2_nimw6")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 5, 0.8, 5)
+
+[node name="FLOOR" type="MeshInstance3D" parent="."]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, -0.02, -0.5, 0.013)
+mesh = SubResource("PlaneMesh_o4k8j")
+metadata/_edit_lock_ = true
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true

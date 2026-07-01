@@ -1,0 +1,11 @@
+[gd_resource type="AnimationNodeBlendTree" format=3 uid="uid://bropte2ejh8x8"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_e80uo"]
+animation = &"Idle"
+
+[resource]
+graph_offset = Vector2(-314.80756, -119.020706)
+nodes/output/position = Vector2(272, 96)
+nodes/idle/node = SubResource("AnimationNodeAnimation_e80uo")
+nodes/idle/position = Vector2(-272, 96)
+node_connections = [&"output", 0, &"idle"]

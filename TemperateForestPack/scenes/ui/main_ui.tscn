@@ -1,0 +1,226 @@
+[gd_scene format=3 uid="uid://ddovm5o0vg10w"]
+
+[ext_resource type="Script" uid="uid://bxs5qima7g8" path="res://scenes/ui/scripts/main_ui.gd" id="1"]
+[ext_resource type="FontFile" uid="uid://c0bc67vjgbjuh" path="res://common/fonts/DMMono-Regular.ttf" id="2"]
+[ext_resource type="Script" uid="uid://dc8w7c66numw3" path="res://scenes/ui/scripts/performance_stats.gd" id="3"]
+[ext_resource type="Script" uid="uid://ffy1fyiie6f2" path="res://scenes/ui/scripts/pause_menu.gd" id="4"]
+
+[node name="UI" type="Control" unique_id=145513219]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="InfoLabels" type="VBoxContainer" parent="." unique_id=1168150366]
+layout_mode = 1
+offset_left = 40.0
+offset_top = 40.0
+offset_right = 224.0
+offset_bottom = 104.0
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="PerformanceLabel" type="Label" parent="InfoLabels" unique_id=797318109 node_paths=PackedStringArray("performance_label")]
+layout_mode = 2
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 18
+text = "Hello World"
+script = ExtResource("3")
+performance_label = NodePath(".")
+
+[node name="HideLabel" type="Label" parent="InfoLabels" unique_id=1446247921]
+layout_mode = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "Press [H] to hide"
+
+[node name="PauseMenu" type="Control" parent="." unique_id=508115865]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu" unique_id=830909684]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -273.5
+offset_top = -284.0
+offset_right = 273.5
+offset_bottom = 284.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 64
+
+[node name="SettingsVBoxContainer" type="VBoxContainer" parent="PauseMenu/VBoxContainer" unique_id=2145330012]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="ResOptionButton" type="OptionButton" parent="PauseMenu/VBoxContainer/SettingsVBoxContainer" unique_id=1760215959]
+layout_mode = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 36
+selected = 2
+item_count = 5
+popup/item_0/text = "640 × 360"
+popup/item_0/id = 0
+popup/item_1/text = "1280 × 720"
+popup/item_1/id = 1
+popup/item_2/text = "1920 × 1080"
+popup/item_2/id = 2
+popup/item_3/text = "2560 × 1440"
+popup/item_3/id = 3
+popup/item_4/text = "3840 × 2160"
+popup/item_4/id = 4
+
+[node name="WindowOptionButton" type="OptionButton" parent="PauseMenu/VBoxContainer/SettingsVBoxContainer" unique_id=1085205459]
+layout_mode = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 36
+selected = 1
+item_count = 2
+popup/item_0/text = "Windowed"
+popup/item_0/id = 0
+popup/item_1/text = "Full Screen"
+popup/item_1/id = 1
+
+[node name="ShadowQuality" type="HBoxContainer" parent="PauseMenu/VBoxContainer/SettingsVBoxContainer" unique_id=219665674]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="PauseMenu/VBoxContainer/SettingsVBoxContainer/ShadowQuality" unique_id=906530490]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 36
+text = "Shadow Quality"
+
+[node name="ShadowQualityButton" type="OptionButton" parent="PauseMenu/VBoxContainer/SettingsVBoxContainer/ShadowQuality" unique_id=1989182682]
+layout_mode = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 36
+alignment = 2
+selected = 2
+item_count = 6
+popup/item_0/text = "Lowest"
+popup/item_0/id = 0
+popup/item_1/text = "Very Low"
+popup/item_1/id = 1
+popup/item_2/text = "Low"
+popup/item_2/id = 2
+popup/item_3/text = "Medium"
+popup/item_3/id = 3
+popup/item_4/text = "High"
+popup/item_4/id = 4
+popup/item_5/text = "Ultra"
+popup/item_5/id = 5
+
+[node name="AntiAliasing" type="HBoxContainer" parent="PauseMenu/VBoxContainer/SettingsVBoxContainer" unique_id=1882117844]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="PauseMenu/VBoxContainer/SettingsVBoxContainer/AntiAliasing" unique_id=172773199]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 36
+text = "Anti Aliasing"
+
+[node name="AntiAliasingButton" type="OptionButton" parent="PauseMenu/VBoxContainer/SettingsVBoxContainer/AntiAliasing" unique_id=1550893181]
+layout_mode = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 36
+alignment = 2
+selected = 0
+item_count = 4
+popup/item_0/text = "Disabled"
+popup/item_0/id = 0
+popup/item_1/text = "Average"
+popup/item_1/id = 1
+popup/item_2/text = "Good"
+popup/item_2/id = 2
+popup/item_3/text = "Best"
+popup/item_3/id = 3
+
+[node name="TAACheckButton" type="CheckButton" parent="PauseMenu/VBoxContainer/SettingsVBoxContainer" unique_id=1946405140]
+layout_mode = 2
+tooltip_text = "Temporal Anti Aliasing"
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 36
+button_pressed = true
+text = "TAA"
+
+[node name="VSyncCheckButton" type="CheckButton" parent="PauseMenu/VBoxContainer/SettingsVBoxContainer" unique_id=1435095233]
+layout_mode = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 36
+button_pressed = true
+text = "VSync"
+
+[node name="MaxFPS" type="HBoxContainer" parent="PauseMenu/VBoxContainer/SettingsVBoxContainer" unique_id=339715242]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="PauseMenu/VBoxContainer/SettingsVBoxContainer/MaxFPS" unique_id=1014893252]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 36
+text = "Max FPS"
+
+[node name="FPSOptionButton" type="OptionButton" parent="PauseMenu/VBoxContainer/SettingsVBoxContainer/MaxFPS" unique_id=904691635]
+layout_mode = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 36
+alignment = 2
+selected = 3
+item_count = 4
+popup/item_0/text = "30"
+popup/item_0/id = 1
+popup/item_1/text = "60"
+popup/item_1/id = 2
+popup/item_2/text = "120"
+popup/item_2/id = 3
+popup/item_3/text = "Unlimited"
+popup/item_3/id = 4
+
+[node name="Exit Game" type="Button" parent="PauseMenu/VBoxContainer" unique_id=1670567319]
+layout_mode = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 36
+text = "Exit Game"
+
+[node name="SwitchSceneButton" type="Button" parent="PauseMenu" unique_id=1553047779]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -316.0
+offset_top = 40.0
+offset_right = -40.0
+offset_bottom = 104.0
+grow_horizontal = 0
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 36
+text = "Switch Scene"
+
+[connection signal="item_selected" from="PauseMenu/VBoxContainer/SettingsVBoxContainer/ResOptionButton" to="PauseMenu" method="_on_res_option_button_item_selected"]
+[connection signal="item_selected" from="PauseMenu/VBoxContainer/SettingsVBoxContainer/WindowOptionButton" to="PauseMenu" method="_on_window_option_button_item_selected"]
+[connection signal="item_selected" from="PauseMenu/VBoxContainer/SettingsVBoxContainer/ShadowQuality/ShadowQualityButton" to="PauseMenu" method="_on_shadow_quality_button_item_selected"]
+[connection signal="item_selected" from="PauseMenu/VBoxContainer/SettingsVBoxContainer/AntiAliasing/AntiAliasingButton" to="PauseMenu" method="_on_anti_aliasing_button_item_selected"]
+[connection signal="toggled" from="PauseMenu/VBoxContainer/SettingsVBoxContainer/TAACheckButton" to="PauseMenu" method="_on_taa_check_button_toggled"]
+[connection signal="toggled" from="PauseMenu/VBoxContainer/SettingsVBoxContainer/VSyncCheckButton" to="PauseMenu" method="_on_v_sync_check_button_toggled"]
+[connection signal="item_selected" from="PauseMenu/VBoxContainer/SettingsVBoxContainer/MaxFPS/FPSOptionButton" to="PauseMenu" method="_on_fps_option_button_item_selected"]
+[connection signal="pressed" from="PauseMenu/VBoxContainer/Exit Game" to="PauseMenu" method="_on_exit_game_pressed"]
+[connection signal="pressed" from="PauseMenu/SwitchSceneButton" to="PauseMenu" method="_on_switch_scene_button_pressed"]

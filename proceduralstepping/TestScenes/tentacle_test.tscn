@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://dpjp05inmqll4"]
+
+[ext_resource type="Script" path="res://TestScenes/tentacle_test.gd" id="1_cuorb"]
+[ext_resource type="PackedScene" uid="uid://dejgapvygyt8p" path="res://fabrik_chain.tscn" id="1_l2ucs"]
+[ext_resource type="PackedScene" uid="uid://c3xx1lf5jnxmw" path="res://base_camera.tscn" id="2_md4f5"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_5drgb"]
+
+[node name="TentacleTest" type="Node3D"]
+script = ExtResource("1_cuorb")
+set_goal_pos_center = Vector3(0, 1, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="FABRIKChain" parent="." instance=ExtResource("1_l2ucs")]
+
+[node name="BaseCamera" parent="." instance=ExtResource("2_md4f5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0474204, 0, 0.954547)
+start_pos = Vector3(0, 0.5, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+mesh = SubResource("PlaneMesh_5drgb")

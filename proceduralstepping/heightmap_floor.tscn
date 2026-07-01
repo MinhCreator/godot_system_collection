@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3 uid="uid://cit67heqqvd6t"]
+
+[ext_resource type="Script" path="res://Scripts/HeightmapFloor.gd" id="1_baknx"]
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_m6la1"]
+vertex_color_use_as_albedo = true
+ao_enabled = true
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_youn5"]
+
+[node name="HeightmapFloor" type="MeshInstance3D"]
+material_override = SubResource("ORMMaterial3D_m6la1")
+mesh = SubResource("ArrayMesh_youn5")
+script = ExtResource("1_baknx")
+height_mult = 10

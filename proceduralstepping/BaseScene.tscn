@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://u2174bd6w2ej"]
+
+[ext_resource type="Script" uid="uid://dilpwke5vdceu" path="res://Scripts/BaseScene.gd" id="1_p6y3v"]
+[ext_resource type="PackedScene" uid="uid://c3xx1lf5jnxmw" path="res://base_camera.tscn" id="3_xy3gd"]
+[ext_resource type="PackedScene" uid="uid://eoqtlukub11f" path="res://humanoid_rig.tscn" id="5_vky82"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lbjev"]
+sky_top_color = Color(0.564706, 0.717647, 0.87451, 1)
+sky_horizon_color = Color(0.696078, 0.791176, 0.777451, 1)
+ground_bottom_color = Color(0.219608, 0.447059, 0.235294, 1)
+ground_horizon_color = Color(0.696078, 0.791176, 0.777451, 1)
+
+[sub_resource type="Sky" id="Sky_sogvu"]
+sky_material = SubResource("ProceduralSkyMaterial_lbjev")
+
+[sub_resource type="Environment" id="Environment_c1x02"]
+background_mode = 2
+sky = SubResource("Sky_sogvu")
+tonemap_mode = 2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_cem4f"]
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_he8eo"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0, 0, 0, 1)
+
+[node name="Base3DScene" type="Node3D" unique_id=125891530]
+script = ExtResource("1_p6y3v")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=420614305]
+environment = SubResource("Environment_c1x02")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=334029321]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="BaseCamera" parent="." unique_id=2063086478 instance=ExtResource("3_xy3gd")]
+start_pos = Vector3(0, 0.5, 1)
+
+[node name="FLOOR" type="MeshInstance3D" parent="." unique_id=1037319724]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, -0.02, -0.5, 0.013)
+mesh = SubResource("PlaneMesh_cem4f")
+surface_material_override/0 = SubResource("ORMMaterial3D_he8eo")
+metadata/_edit_lock_ = true
+
+[node name="HumanoidRig" parent="." unique_id=2101785763 node_paths=PackedStringArray("heightmap_node") instance=ExtResource("5_vky82")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.824503, 0)
+heightmap_node = NodePath("..")
+
+[node name="HumanoidRig2" parent="." unique_id=789625670 instance=ExtResource("5_vky82")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.973073, 0.839552, 0)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=335035757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5316441, -0.8456648, 0.29142094)

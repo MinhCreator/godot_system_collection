@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bap1qcedahwp5"]
+
+[ext_resource type="PackedScene" uid="uid://ckqoc1xahchy3" path="res://entities/nature/shrubs/models/Yew.glb" id="1"]
+[ext_resource type="Shader" uid="uid://cikr2x72ri8y3" path="res://common/shaders/bush_leaves.gdshader" id="2"]
+[ext_resource type="Texture2D" uid="uid://b70ab3mi3qyqx" path="res://entities/nature/shrubs/textures/yew_leaves.png" id="3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_05pir"]
+render_priority = 0
+next_pass = null
+shader = ExtResource("2")
+shader_parameter/base_color = Color(0.16465119, 0.33390033, 0.21325362, 1)
+shader_parameter/alpha_mask = ExtResource("3")
+shader_parameter/alpha_threshold = 0.5
+shader_parameter/ambient_occlusion = 1.0
+
+[node name="YewShrub" type="Node3D" unique_id=653778460]
+
+[node name="Yew" parent="." unique_id=764212521 instance=ExtResource("1")]
+
+[node name="Leaves" parent="Yew" index="0" unique_id=826189418]
+material_override = SubResource("ShaderMaterial_05pir")
+cast_shadow = 0
+
+[editable path="Yew"]

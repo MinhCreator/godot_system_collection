@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://jxxrhl6d3xyv"]
+
+[ext_resource type="Texture2D" uid="uid://bridv3whv2mwc" path="res://PolyBlocks/EffectBlocks/source_files/textures/decals/decal_crack_1.png" id="1"]
+
+[node name="Decal_Crack_1" type="Decal" unique_id=109784629]
+size = Vector3(0.8, 1, 0.8)
+texture_albedo = ExtResource("1")
+modulate = Color(0.0157743, 0.0140651, 0.0116658, 1)

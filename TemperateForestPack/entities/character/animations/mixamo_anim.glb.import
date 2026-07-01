@@ -1,0 +1,15 @@
+[remap]
+
+importer="animation_library"
+importer_version=1
+type="AnimationLibrary"
+uid="uid://d0rrrfjfgg3yc"
+path="res://.godot/imported/mixamo_anim.glb-75fd97c3926c5bc9f9cc431afad0395f.res"
+
+[deps]
+
+source_file="res://entities/character/animations/mixamo_anim.glb"
+dest_files=["res://.godot/imported/mixamo_anim.glb-75fd97c3926c5bc9f9cc431afad0395f.res"]
+
+[params]
+

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://d1dh12wc6fmvo"]
+
+[ext_resource type="PackedScene" uid="uid://bn3dp0xua2q5r" path="res://entities/nature/flowers/models/Trillium.glb" id="1"]
+[ext_resource type="Shader" uid="uid://jp511lubo7ce" path="res://common/shaders/flowers.gdshader" id="2"]
+[ext_resource type="Texture2D" uid="uid://doert7nn4d88w" path="res://entities/nature/flowers/textures/trillium_cutout.png" id="3"]
+
+[sub_resource type="Gradient" id="Gradient_pel62"]
+offsets = PackedFloat32Array(0, 0.51890755)
+colors = PackedColorArray(0.9169897, 0.6991564, 0.43251324, 1, 0.913598, 0.96593946, 0.90284014, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_17i2w"]
+gradient = SubResource("Gradient_pel62")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pel62"]
+render_priority = 0
+next_pass = null
+shader = ExtResource("2")
+shader_parameter/gradient = SubResource("GradientTexture1D_17i2w")
+shader_parameter/alpha_mask = ExtResource("3")
+shader_parameter/alpha_threshold = 0.5
+shader_parameter/ambient_occlusion = 1.0
+shader_parameter/radial = true
+shader_parameter/gradient_radius = 0.5
+
+[node name="TrilliumFlower" unique_id=717031446 instance=ExtResource("1")]
+
+[node name="Petals" parent="." index="0" unique_id=2066146474]
+material_override = SubResource("ShaderMaterial_pel62")
+cast_shadow = 0

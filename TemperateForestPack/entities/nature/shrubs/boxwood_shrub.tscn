@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://tawrrtk6s3be"]
+
+[ext_resource type="PackedScene" uid="uid://bigcm51mkfxpo" path="res://entities/nature/shrubs/models/Boxwood.glb" id="1"]
+[ext_resource type="Shader" uid="uid://cikr2x72ri8y3" path="res://common/shaders/bush_leaves.gdshader" id="2"]
+[ext_resource type="Texture2D" uid="uid://bkfaddtvel0xa" path="res://entities/nature/shrubs/textures/boxwood_leaves.png" id="3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p37pw"]
+render_priority = 0
+next_pass = null
+shader = ExtResource("2")
+shader_parameter/base_color = Color(0.31044355, 0.55181384, 0.2520566, 1)
+shader_parameter/alpha_mask = ExtResource("3")
+shader_parameter/alpha_threshold = 0.5
+shader_parameter/ambient_occlusion = 1.0
+
+[node name="BoxwoodShrub" type="Node3D" unique_id=1699789195]
+
+[node name="Boxwood" parent="." unique_id=1966231679 instance=ExtResource("1")]
+
+[node name="Leaves" parent="Boxwood" index="0" unique_id=1436070741]
+material_override = SubResource("ShaderMaterial_p37pw")
+cast_shadow = 0
+
+[editable path="Boxwood"]

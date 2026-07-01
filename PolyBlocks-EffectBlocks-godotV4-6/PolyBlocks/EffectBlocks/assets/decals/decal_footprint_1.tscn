@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dib7fd5l3bevl"]
+
+[ext_resource type="Texture2D" uid="uid://cygor0gt7xhxw" path="res://PolyBlocks/EffectBlocks/source_files/textures/decals/decal_footprint_1.png" id="1"]
+
+[node name="Decal_Footprint_1" type="Decal" unique_id=1889952846]
+size = Vector3(0.2, 1, 0.2)
+texture_albedo = ExtResource("1")
+modulate = Color(0.364084, 0.364084, 0.364084, 1)

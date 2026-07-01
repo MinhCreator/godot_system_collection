@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://btk4c2cwf6fim"]
+
+[ext_resource type="Script" uid="uid://dbndw8p05yam7" path="res://addons/terrain_3d/utils/terrain_3d_objects.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://cntdveihfwsja" path="res://entities/nature/rocks/models/RockD.glb" id="2"]
+[ext_resource type="Shader" uid="uid://smnn3lynwrw" path="res://common/shaders/rock.gdshader" id="3"]
+[ext_resource type="Texture2D" uid="uid://bk0ys6o4vgb5d" path="res://entities/nature/rocks/textures/RockATexture_albedo.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://bhqdgd3tidmwo" path="res://entities/nature/rocks/textures/RockATexture_normal.png" id="5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vu7ol"]
+render_priority = 0
+next_pass = null
+shader = ExtResource("3")
+shader_parameter/albedo = Color(0.7870766, 0.70853466, 0.6089624, 1)
+shader_parameter/albedo_map = ExtResource("4")
+shader_parameter/metallic = 0.5
+shader_parameter/specular = 0.0
+shader_parameter/roughness = 1.0
+shader_parameter/normal_map = ExtResource("5")
+shader_parameter/normal_map_strength = 1.0
+shader_parameter/uv_scale = Vector3(0.5, 0.5, 0.5)
+shader_parameter/uv_offset = Vector3(0, 0, 0)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_trkog"]
+points = PackedVector3Array(0.5026052, -0.13056289, -0.6998972, 0.19492042, -0.29240143, 0.17349786, -0.45177308, -0.043042123, -0.48285776, 0.20448732, 0.4492792, -0.6248808, 0.6518184, 0.5495946, -0.4354141, 0.798717, 0.25899297, 0.03132081, 0.6277467, -0.0009831488, 0.5504287, -0.16846853, 0.03263679, 0.8737543, -0.7343061, -0.026572436, 0.2492845, -0.77766585, 0.49106592, 0.25652426, -0.5579351, 0.91124725, -0.21529391, -0.11230141, 1.0127876, -0.4073792, 0.5623213, 0.961473, -0.1989659, 0.6569104, 0.64473766, 0.4962073, -0.25426233, 0.51393294, 0.8130633, -0.32555133, 0.9825705, 0.57153183, -0.5009965, 1.0645106, 0.027623892, 0.2932129, 1.0981306, 0.42165297, -0.12294847, 1.0854721, 0.10202426)
+
+[node name="RockObjectD" type="Node3D" unique_id=1687943507]
+script = ExtResource("1")
+metadata/_custom_type_script = "uid://dbndw8p05yam7"
+
+[node name="RockD" parent="." unique_id=254579245 instance=ExtResource("2")]
+
+[node name="RockMesh" parent="RockD" index="0" unique_id=156782782]
+material_override = SubResource("ShaderMaterial_vu7ol")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="RockD/RockMesh" index="0" unique_id=1826892104]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RockD/RockMesh/StaticBody3D" unique_id=1418794339]
+shape = SubResource("ConvexPolygonShape3D_trkog")
+
+[editable path="RockD"]

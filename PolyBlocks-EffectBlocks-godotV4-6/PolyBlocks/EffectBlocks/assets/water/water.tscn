@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dvgfebuvxk1jv"]
+
+[ext_resource type="Material" uid="uid://bc1mchqhedtsv" path="res://PolyBlocks/EffectBlocks/source_files/materials/water.material" id="1"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_tj7r8"]
+material = ExtResource("1")
+size = Vector2(10, 10)
+subdivide_width = 20
+subdivide_depth = 20
+orientation = 1
+
+[node name="Water" type="MeshInstance3D" unique_id=1261635829]
+mesh = SubResource("QuadMesh_tj7r8")

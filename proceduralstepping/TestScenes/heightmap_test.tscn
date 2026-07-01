@@ -1,0 +1,54 @@
+[gd_scene load_steps=10 format=3 uid="uid://ec8kgwb2esja"]
+
+[ext_resource type="Script" path="res://TestScenes/heightmap_test.gd" id="1_4dlgo"]
+[ext_resource type="PackedScene" uid="uid://cit67heqqvd6t" path="res://heightmap_floor.tscn" id="1_aotte"]
+[ext_resource type="PackedScene" uid="uid://eoqtlukub11f" path="res://humanoid_rig.tscn" id="2_rsl0s"]
+[ext_resource type="PackedScene" uid="uid://c3xx1lf5jnxmw" path="res://base_camera.tscn" id="3_mjpvp"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_kexid"]
+sky_top_color = Color(0.380392, 0.705882, 0.835294, 1)
+sky_horizon_color = Color(0.681373, 0.79902, 0.930392, 1)
+ground_bottom_color = Color(0.345098, 0.490196, 0.886275, 1)
+ground_horizon_color = Color(0.681373, 0.79902, 0.930392, 1)
+
+[sub_resource type="Sky" id="Sky_lsiwc"]
+sky_material = SubResource("ProceduralSkyMaterial_kexid")
+
+[sub_resource type="Environment" id="Environment_xkk0f"]
+background_mode = 2
+sky = SubResource("Sky_lsiwc")
+tonemap_mode = 2
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_h60tl"]
+shading_mode = 0
+albedo_color = Color(0.898039, 0, 0.219608, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_08bnx"]
+
+[node name="HeightmapTest" type="Node3D"]
+script = ExtResource("1_4dlgo")
+rig_start_pos = Vector3(30, 0, 1)
+height_above_ground = 1.3
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_xkk0f")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="HeightmapFloor" parent="." instance=ExtResource("1_aotte")]
+pit_threshold = 0.0
+
+[node name="HumanoidRig" parent="." node_paths=PackedStringArray("heightmap_node") instance=ExtResource("2_rsl0s")]
+heightmap_node = NodePath("../HeightmapFloor")
+
+[node name="BaseCamera" parent="." instance=ExtResource("3_mjpvp")]
+start_pos = Vector3(0, 2, 0)
+start_y_rot = 180
+speed_mult = 2.0
+
+[node name="EndgoalMarker" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 8.74228e-08, 0, -8.74228e-08, -1, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("ORMMaterial3D_h60tl")
+mesh = SubResource("SphereMesh_08bnx")

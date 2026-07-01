@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dh7xkomlxfesv"]
+
+[ext_resource type="Texture2D" uid="uid://bridv3whv2mwc" path="res://PolyBlocks/EffectBlocks/source_files/textures/decals/decal_crack_1.png" id="1"]
+[ext_resource type="Script" uid="uid://cp4krwj625fvv" path="res://PolyBlocks/EffectBlocks/source_files/scripts/decal_glow.gd" id="2"]
+
+[node name="Decal_Crack_Glow" type="Decal" unique_id=526623286]
+size = Vector3(0.8, 1, 0.8)
+texture_albedo = ExtResource("1")
+texture_emission = ExtResource("1")
+modulate = Color(0.0156863, 0.780392, 0.584314, 1)
+script = ExtResource("2")
+glow_speed = 1.0
+max_emission = 5.0

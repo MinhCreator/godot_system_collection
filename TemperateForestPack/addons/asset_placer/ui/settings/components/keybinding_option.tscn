@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bjgh4jo3pc65i"]
+
+[ext_resource type="Script" uid="uid://cuktm42swvhsn" path="res://addons/asset_placer/ui/settings/components/keybinding_option.gd" id="1"]
+[ext_resource type="Script" uid="uid://gh7lhadj2xqn" path="res://addons/asset_placer/ui/settings/components/keybinding_button.gd" id="2"]
+
+[node name="KeybindingOption" type="HBoxContainer" unique_id=1131129893]
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+script = ExtResource("1")
+label = "Laasbelasdas "
+
+[node name="KeyBindLabel" type="Label" parent="." unique_id=1180334152]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Laasbelasdas "
+
+[node name="KeyBindButton" type="Button" parent="." unique_id=2064042871]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "None"
+script = ExtResource("2")

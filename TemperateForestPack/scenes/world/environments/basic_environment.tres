@@ -1,0 +1,51 @@
+[gd_resource type="Environment" format=3 uid="uid://ckamh2qxelffh"]
+
+[sub_resource type="Gradient" id="Gradient_q8vj3"]
+offsets = PackedFloat32Array(0.5837439, 0.6773399, 0.82019705, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.595157, 0.595157, 0.595157, 1, 0.70852023, 0.70852023, 0.70852023, 1, 0.9192522, 0.9192523, 0.9192521, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_yqqjx"]
+noise_type = 3
+seed = 5
+frequency = 0.0077
+offset = Vector3(0, 0, 414.29)
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_kwuxt"]
+noise = SubResource("FastNoiseLite_yqqjx")
+color_ramp = SubResource("Gradient_q8vj3")
+seamless = true
+in_3d_space = true
+seamless_blend_skirt = 0.948
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_q8vj3"]
+sky_top_color = Color(0.21284327, 0.45875835, 0.7228691, 1)
+sky_horizon_color = Color(0.57061857, 0.64707404, 0.7150004, 1)
+sky_curve = 0.2121321
+sky_cover = SubResource("NoiseTexture2D_kwuxt")
+sky_cover_modulate = Color(0.86374366, 0.8325368, 0.82310194, 1)
+ground_bottom_color = Color(0.1824337, 0.15697294, 0.38532922, 1)
+ground_horizon_color = Color(0.61604625, 0.7062955, 0.7852521, 1)
+sun_angle_max = 3.0
+sun_curve = 2.375114
+
+[sub_resource type="Sky" id="Sky_yqqjx"]
+sky_material = SubResource("ProceduralSkyMaterial_q8vj3")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_yqqjx")
+ambient_light_sky_contribution = 0.67
+tonemap_mode = 3
+glow_enabled = true
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.29124576, 0.41264912, 0.57835454, 1)
+fog_sun_scatter = 0.04
+fog_density = 0.85
+fog_sky_affect = 0.1
+fog_depth_curve = 20.0
+fog_depth_end = 125.0
+volumetric_fog_density = 0.01
+volumetric_fog_albedo = Color(0.26393074, 0.4120036, 0.5354423, 1)
+volumetric_fog_ambient_inject = 0.5
+volumetric_fog_sky_affect = 0.5

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cov2n6533dgae"]
+
+[ext_resource type="PackedScene" uid="uid://cdj7yoqmwwu1o" path="res://entities/nature/flowers/models/Foxglove.glb" id="1"]
+[ext_resource type="Shader" uid="uid://jp511lubo7ce" path="res://common/shaders/flowers.gdshader" id="2"]
+[ext_resource type="Texture2D" uid="uid://b7hqdydkn2qho" path="res://entities/nature/flowers/textures/foxglove_flower.png" id="3"]
+
+[sub_resource type="Gradient" id="Gradient_l4vw8"]
+offsets = PackedFloat32Array(0, 0.45168066)
+colors = PackedColorArray(0.8313583, 0.368784, 0.9036731, 1, 0.5693132, 0.33842623, 0.92265975, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_w8ach"]
+gradient = SubResource("Gradient_l4vw8")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3rpub"]
+render_priority = 0
+next_pass = null
+shader = ExtResource("2")
+shader_parameter/gradient = SubResource("GradientTexture1D_w8ach")
+shader_parameter/alpha_mask = ExtResource("3")
+shader_parameter/alpha_threshold = 0.5
+shader_parameter/ambient_occlusion = 1.0
+shader_parameter/radial = false
+shader_parameter/gradient_radius = 0.5
+
+[node name="FoxgloveFlower" unique_id=980220178 instance=ExtResource("1")]
+
+[node name="Petals" parent="." index="0" unique_id=847620976]
+material_override = SubResource("ShaderMaterial_3rpub")
+cast_shadow = 0

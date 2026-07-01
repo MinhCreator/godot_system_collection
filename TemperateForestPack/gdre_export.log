@@ -1,0 +1,58 @@
+GDRE Tools v2.4.0
+Windows 10.0.26100, NVIDIA GeForce RTX 4060 Laptop GPU, vulkan
+Opening file: C:/Users/Administrator/Documents/daily tool/GDRE_tools-v2.4.0-windows/WindowsDemo/Windows/TemperateForestDemo.exe
+Loaded 320 imported files
+Detected Engine Version: 4.6.0
+Detected Bytecode Revision: 4.5.0-stable (ebc36a7)
+Verified 720 files, no errors detected!
+Extracted 720 files, no errors detected!
+Recreating plugin configs...
+Found matching plugin in cache: terrain_3d, version: v1.0.1, download url: https://github.com/TokisanGames/Terrain3D/releases/download/v1.0.1/Terrain3D_v1.0.1.zip
+
+Exporting scenes...
+*** Exporting 49 scenes took 1.71s
+
+Saved project config.
+
+
+********************************EXPORT REPORT********************************
+
+Totals:                                 
+Decompiled scripts:                     112
+Failed scripts:                         0
+Imported resources for export session:  320
+Successfully converted:                 319
+Lossy:                                  70
+Rewrote metadata:                       125
+Non-importable conversions:             0
+Not converted:                          1
+Failed conversions:                     0
+-------------
+
+------
+
+The following files were not converted because support has not been implemented yet:
+res://.godot/imported/mixamo_anim.glb-75fd97c3926c5bc9f9cc431afad0395f.res ( importer: animation_library, type: AnimationLibrary, format: glb) to mixamo_anim.glb
+
+
+
+---------------------------------IMPORTANT NOTES----------------------------------
+
+
+Unsupported Resources Detected:
+The following resource types were detected in the project that conversion is not implemented for yet.
+See Export Report to see which resources were not exported.
+You will still be able to edit the project in the editor regardless.
+ - Resource Type: AnimationLibrary Format: glb      Importer: animation_library
+
+
+
+------------------------------------------------------------------------------------
+
+Use Godot editor version 4.6.0 to edit the project.
+Note: the project may be using a custom version of Godot. Detection for this has not been implemented yet.
+If you find that you have many non-import errors upon opening the project 
+(i.e. scripts or shaders have many errors), use the original game's binary as the export template.
+
+*******************************************************************************
+

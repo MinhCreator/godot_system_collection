@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b3uy1umdhj7su"]
+
+[ext_resource type="PackedScene" uid="uid://djeko0de2smrw" path="res://entities/nature/flowers/models/Lupine.glb" id="1"]
+[ext_resource type="Shader" uid="uid://jp511lubo7ce" path="res://common/shaders/flowers.gdshader" id="2"]
+[ext_resource type="Texture2D" uid="uid://b02xld7x0iq8r" path="res://entities/nature/flowers/textures/lupine_cutout.png" id="3"]
+
+[sub_resource type="Gradient" id="Gradient_cxnt7"]
+offsets = PackedFloat32Array(0, 0.29621848)
+colors = PackedColorArray(0.88391376, 0.7102805, 0.69774544, 1, 0.91831505, 0.53920525, 0.57437706, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_14jfv"]
+gradient = SubResource("Gradient_cxnt7")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cxnt7"]
+render_priority = 0
+next_pass = null
+shader = ExtResource("2")
+shader_parameter/gradient = SubResource("GradientTexture1D_14jfv")
+shader_parameter/alpha_mask = ExtResource("3")
+shader_parameter/alpha_threshold = 0.5
+shader_parameter/ambient_occlusion = 1.0
+shader_parameter/radial = false
+shader_parameter/gradient_radius = 0.5
+
+[node name="LupineFlower" unique_id=1164472675 instance=ExtResource("1")]
+
+[node name="Petals" parent="." index="0" unique_id=1686003730]
+material_override = SubResource("ShaderMaterial_cxnt7")
+cast_shadow = 0

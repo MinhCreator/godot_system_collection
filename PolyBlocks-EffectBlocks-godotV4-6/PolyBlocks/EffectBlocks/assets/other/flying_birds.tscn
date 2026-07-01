@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://c6go864c63tgt"]
+
+[ext_resource type="ArrayMesh" uid="uid://5r44knku251m" path="res://PolyBlocks/EffectBlocks/source_files/meshes/bird.mesh" id="1"]
+[ext_resource type="Script" uid="uid://cotk6cbcbyjpa" path="res://PolyBlocks/EffectBlocks/source_files/scripts/flying_birds.gd" id="2"]
+
+[node name="FlyingBirds" type="Node3D" unique_id=1252011447]
+
+[node name="bird" type="MeshInstance3D" parent="." unique_id=1638153614]
+mesh = ExtResource("1")
+blend_shapes/Upstroke = 0.0
+blend_shapes/Downstroke = 0.0
+script = ExtResource("2")
+circle_center = Vector3(0, 0, -12)
+circle_radius = 6.0
+circle_height = 12.0
+
+[node name="bird2" type="MeshInstance3D" parent="." unique_id=1279447105]
+mesh = ExtResource("1")
+blend_shapes/Upstroke = 0.0
+blend_shapes/Downstroke = 0.0
+script = ExtResource("2")
+circle_center = Vector3(0, 0, -12)
+circle_radius = 8.0
+circle_height = 10.0
+flight_speed = 3.0
+
+[node name="bird3" type="MeshInstance3D" parent="." unique_id=200509161]
+mesh = ExtResource("1")
+blend_shapes/Upstroke = 0.0
+blend_shapes/Downstroke = 0.0
+script = ExtResource("2")
+wing_cycles_before_soar = 5
+circle_center = Vector3(0, 0, -12)
+circle_radius = 6.0
+circle_height = 12.0
+flight_speed = 3.0
+
+[node name="bird4" type="MeshInstance3D" parent="." unique_id=41191839]
+mesh = ExtResource("1")
+blend_shapes/Upstroke = 0.0
+blend_shapes/Downstroke = 0.0
+script = ExtResource("2")
+circle_center = Vector3(0, 0, -12)
+circle_radius = 4.0
+circle_height = 10.0

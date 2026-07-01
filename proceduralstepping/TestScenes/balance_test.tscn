@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://rrpd3p588vbp"]
+
+[ext_resource type="Script" path="res://TestScenes/balance_test.gd" id="1_odtyf"]
+[ext_resource type="PackedScene" uid="uid://c3xx1lf5jnxmw" path="res://base_camera.tscn" id="1_powxp"]
+[ext_resource type="PackedScene" uid="uid://eoqtlukub11f" path="res://humanoid_rig.tscn" id="2_ea1a3"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_pf20w"]
+
+[node name="BalanceTest" type="Node3D"]
+script = ExtResource("1_odtyf")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866024, -0.433016, 0.250001, 0, 0.499998, 0.866026, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="BaseCamera" parent="." instance=ExtResource("1_powxp")]
+start_pos = Vector3(0, 0.5, 2)
+
+[node name="FLOOR" type="MeshInstance3D" parent="."]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, -0.02, -0.5, 0.013)
+mesh = SubResource("PlaneMesh_pf20w")
+
+[node name="HumanoidRig" parent="." instance=ExtResource("2_ea1a3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+active_stepping = false

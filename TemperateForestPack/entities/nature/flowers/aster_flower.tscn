@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dbbexhllsehdi"]
+
+[ext_resource type="PackedScene" uid="uid://c85ahwpwnk3fu" path="res://entities/nature/flowers/models/Aster.glb" id="1"]
+[ext_resource type="Shader" uid="uid://jp511lubo7ce" path="res://common/shaders/flowers.gdshader" id="2"]
+[ext_resource type="Texture2D" uid="uid://r8vrgwnpl6jv" path="res://entities/nature/flowers/textures/aster_cutout.png" id="3"]
+
+[sub_resource type="Gradient" id="Gradient_3rpub"]
+offsets = PackedFloat32Array(0.006302521, 0.355042, 0.60294116)
+colors = PackedColorArray(0.88420105, 0.74847025, 0.43266428, 1, 0.7441137, 0.76278025, 0.81172925, 1, 0.56255114, 0.65307, 0.8817922, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_pel62"]
+gradient = SubResource("Gradient_3rpub")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l4vw8"]
+render_priority = 0
+next_pass = null
+shader = ExtResource("2")
+shader_parameter/gradient = SubResource("GradientTexture1D_pel62")
+shader_parameter/alpha_mask = ExtResource("3")
+shader_parameter/alpha_threshold = 0.5
+shader_parameter/ambient_occlusion = 1.0
+shader_parameter/radial = true
+shader_parameter/gradient_radius = 0.5
+
+[node name="AsterFlower" unique_id=384977402 instance=ExtResource("1")]
+
+[node name="Petals" parent="." index="0" unique_id=1351691570]
+material_override = SubResource("ShaderMaterial_l4vw8")
+cast_shadow = 0
